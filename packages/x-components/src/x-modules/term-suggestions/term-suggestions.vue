@@ -1,9 +1,11 @@
 <template>
   <ul v-if="suggestions.length">
     <li v-for="suggestion in suggestions" :key="suggestion.term">
-      <button @click="emitSuggestionSelected(suggestion)">
-        {{ suggestion.term }}
-      </button>
+      <slot name="term-suggestion" v-bind="{ suggestion, emitSuggestionSelected }">
+        <button @click="emitSuggestionSelected(suggestion)" class="x-term-suggestion">
+          {{ suggestion.term }}
+        </button>
+      </slot>
     </li>
   </ul>
 </template>
@@ -12,17 +14,15 @@
   import { Suggestion } from '@empathy/search-types';
   import Vue from 'vue';
   import { Component } from 'vue-property-decorator';
-  import { mapState } from 'vuex';
+  import { State } from '../../components/decorators';
   import { xComponentMixin } from '../../components/x-component.mixin';
   import { termSuggestionsXModule } from './x-module';
 
   @Component({
-    mixins: [xComponentMixin(termSuggestionsXModule)],
-    computed: {
-      ...mapState('x/termSuggestions', ['suggestions'])
-    }
+    mixins: [xComponentMixin(termSuggestionsXModule)]
   })
   export default class TermSuggestions extends Vue {
+    @State('termSuggestions', 'suggestions')
     suggestions!: Suggestion[];
 
     protected emitSuggestionSelected(suggestion: Suggestion) {
