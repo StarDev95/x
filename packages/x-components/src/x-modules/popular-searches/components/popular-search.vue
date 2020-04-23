@@ -6,9 +6,8 @@
     data-test="popular-search"
   >
     <template #default="{ suggestion }">
-      <!-- @slot Default slot with the suggestion to customise the output
-        @binding {Suggestion} suggestion - The data of the suggestion
-      -->
+      <!-- @slot Default slot with the suggestion to customize the popular search content -->
+      <!--  @binding {Suggestion} suggestion - The data of the suggestion -->
       <slot :suggestion="suggestion">{{ suggestion.query }}</slot>
     </template>
   </BaseSuggestion>
