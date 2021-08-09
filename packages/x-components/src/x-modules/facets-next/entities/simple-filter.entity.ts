@@ -1,25 +1,31 @@
-import { isSimpleFilter, SimpleFilter, Filter } from '@empathyco/x-types-next';
+import { SimpleFilter, isSimpleFilter } from '@empathyco/x-types-next';
 import { Store } from 'vuex';
-import { EquatableFilter } from './equatable-filter';
+import { RootXStoreState } from '../../../store/store.types';
 import { FilterEntity } from './types';
 
 /**
  * Allows selecting and deselecting a filter of {@link SimpleFilter}.
  */
-export class SimpleFilterEntity extends EquatableFilter implements FilterEntity {
-  public constructor(protected store: Store<unknown>, protected filter: SimpleFilter) {
-    super(filter);
+export class SimpleFilterEntity implements FilterEntity {
+  public static accepts = isSimpleFilter;
+
+  public constructor(protected store: Store<RootXStoreState>) {}
+
+  /**
+   * Deselects and saves to the store the given filter.
+   *
+   * @param filter - The filter to deselect.
+   */
+  deselect(filter: SimpleFilter): void {
+    this.store.commit('x/facetsNext/setFilter', { ...filter, selected: false });
   }
 
-  static accepts(filter: Filter): boolean {
-    return isSimpleFilter(filter);
-  }
-
-  deselect(): void {
-    this.store.commit('x/facetsNext/setFilter', { ...this.filter, selected: false });
-  }
-
-  select(): void {
-    this.store.commit('x/facetsNext/setFilter', { ...this.filter, selected: true });
+  /**
+   * Selects and saves to the store the given filter.
+   *
+   * @param filter - The filter to select.
+   */
+  select(filter: SimpleFilter): void {
+    this.store.commit('x/facetsNext/setFilter', { ...filter, selected: true });
   }
 }
