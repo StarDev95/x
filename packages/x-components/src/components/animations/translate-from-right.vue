@@ -10,8 +10,8 @@
   import { Component } from 'vue-property-decorator';
 
   /**
-   * Renders a transition group wrapping the element passed in the default slot and animating
-   * it with a scale.
+   * Renders a transition wrapping the element passed in the default slot and moving it to its
+   * desired position.
    *
    * @public
    */
@@ -33,16 +33,17 @@
   }
 </style>
 
-<docs>
-#Example
-The CollapseTop component is intended to be used as animation to wrap an element with
-v-if or v-show and animate it. The animation consists on translate the item from/to right 100%.
+<docs lang="mdx">
+# Example
+
+The `TranslateFromRight` component is intended to be used as animation to wrap an element with v-if
+or v-show and animate it. The animation translates the item from/to right 100%.
 
 Used wrapping a component:
+
 ```vue
 <TranslateFromRight>
   <ComponentOrElement v-if="open"/>
 </TranslateFromRight>
 ```
-
 </docs>
